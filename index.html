@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>净月校园 · 室内外三维漫步</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><link rel="icon" href="data:,"><link rel="preload" as="script" fetchpriority="high" href="campus.393cb2f78635.js"><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>净月校园 · 室内外三维漫步</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><link rel="icon" href="data:,"><link rel="preload" as="script" fetchpriority="high" href="campus.2ad56f23b972.js"><style>
 *{box-sizing:border-box}html,body{margin:0;overflow:hidden;width:100%;height:100%;background:#cedbe2;color:white;font:14px/1.4 'Microsoft YaHei','PingFang SC',sans-serif}button{border:0;cursor:pointer;font:inherit;color:inherit;touch-action:none;outline-offset:4px;background:none;white-space:nowrap}button:focus-visible{outline:2px solid #ebdc98}button:hover{background:#ffffff22}#view{position:absolute;top:0;left:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#view:active{cursor:grabbing}
 header,footer{position:fixed;left:0;right:0;pointer-events:none;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:1;user-select:none}header{top:0;padding:22px 28px 54px;background:linear-gradient(#0a23347a,transparent)}header>div,footer>div{display:flex;align-items:center;gap:6px;pointer-events:auto}
 .title{gap:14px;filter:drop-shadow(0 1px 5px #0004)}.mark{width:42px;stroke:currentColor;fill:none;stroke-width:1.6}h1{margin:0;font:700 22px 'STSong','SimSun',serif;letter-spacing:.12em}.title small{display:block;margin-top:4px;letter-spacing:.18em;font-size:10px}.glass, #note{padding:5px;border:1px solid #ffffff33;background:rgba(14,36,39,.71);box-shadow:0 5px 20px #14243614;backdrop-filter:blur(16px);border-radius:26px}
@@ -18,7 +18,10 @@ footer{bottom:0;padding:65px 28px 26px;background:linear-gradient(transparent,#0
 #note{bottom:142px;max-height:calc(100vh - 170px);overflow:auto}
 #note kbd{font:600 12px Arial,sans-serif;color:#f5edc5}
 #sub{font-variant-numeric:tabular-nums}
-#help{pointer-events:none}
+#help{pointer-events:none;border:0}
+#help:disabled{cursor:default;-webkit-text-fill-color:currentColor}
+#help:enabled{pointer-events:auto;box-shadow:inset 0 0 0 1px #ffffff50}
+@media(pointer:fine) and (min-width:901px) and (min-height:501px){body:not(.clean) footer #help:enabled{display:block!important}}
 .clean #moves,.clean #arrive,.looking #dot,.looking #help{display:none!important}
 .looking footer{background:linear-gradient(transparent,#08151646)}
 @media(max-width:1060px){#help{display:none}}
@@ -380,15 +383,25 @@ button,#view,#stick{-webkit-touch-callout:none}
 }
 #moves{display:none}
 @media(pointer:coarse),(max-width:900px),(max-height:500px){#moves{display:flex}}
-#stick #thumb svg{display:none}
-#stick.locked #thumb{background:#fffef2;box-shadow:0 0 0 4px #ffffff42}
-#stick.locked #thumb svg{display:block;opacity:1;width:55%;height:55%;margin:22.5%;stroke:#174d48;stroke-width:1.9}
-#stickHint{position:absolute;bottom:calc(100% + 36px);left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;color:white;font-size:12px;font-weight:600;text-shadow:0 1px 3px #112f38,0 0 6px #112f3880}
-#stickHint:empty{display:none}
-#stick.offer #stickHint:after{content:'';display:block;width:9px;height:9px;transform:rotate(45deg);margin:5px auto -14px;border:solid white;border-width:2px 0 0 2px;filter:drop-shadow(1px 1px 2px #15383a)}
-#stick.ready #stickHint{background:#fffef2;color:#154440;padding:6px 10px;border-radius:20px;text-shadow:none;box-shadow:0 3px 10px #092c3438}
-#stick.locked #stickHint{bottom:calc(100% + 4px)}
-#stick.locked>svg{opacity:.3}
+/* The sprint target belongs to the stick. It is absent at rest. */
+#stickHint{display:none;position:absolute;top:-52%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;padding:0;color:white;background:#102d357a;border:1px solid #ffffffa8;box-shadow:0 2px 7px #0e243535}
+#stick:is(.offer,.ready,.locked) #stickHint{display:grid;place-items:center}
+#stick #stickHint svg{color:inherit;stroke:currentColor;stroke-width:2.35;width:26px;height:26px;opacity:1;pointer-events:none}
+#stickHint .walkPose,#stick[data-travel="自动走"] .runPose{display:none}
+#stick[data-travel="自动走"] .walkPose{display:block}
+#stickHint:after{content:'';position:absolute;inset:0 0 -29px}
+#stickHint i{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 1px 2px #102b345e)}
+#stickHint i:before,#stickHint i:after{content:'';display:block;width:9px;height:9px;border:solid currentColor;border-width:2.5px 0 0 2.5px;transform:rotate(45deg);margin:3px auto -5px}
+#stick:is(.ready,.locked) #stickHint{color:#ffdf86;background:#143339c9;border-color:currentColor;box-shadow:0 0 0 3px #ffdc7938,0 2px 8px #0a222d44}
+#stick.locked #stickHint{pointer-events:auto}
+#stick.locked #thumb{background:#ffffffe0;box-shadow:0 0 0 3px #ffffff35;translate:0 -40%}
+#stick.locked>svg{opacity:.35}
+@media(prefers-reduced-motion:no-preference){
+ #stick:is(.offer,.ready,.locked) #stickHint i{animation:sprintUp 1s ease-in-out infinite}
+ @keyframes sprintUp{0%,100%{translate:0 2px;opacity:.6}50%{translate:0 -2px;opacity:1}}
+}
+#help:enabled:after{content:'E';font:12px Arial,sans-serif;margin-left:8px;padding:1px 4px;border:1px solid currentColor;border-radius:4px;opacity:.85}
+#help:enabled:hover{background:#fff9e8;color:#103637}
 #walkMenu #about{gap:0}
 #skyTime .sunSymbol,#skyTime[aria-pressed=true] .moonSymbol{display:none}
 #skyTime[aria-pressed=true] .sunSymbol{display:inline-block}
@@ -717,8 +730,13 @@ body.in-opening{background:#282332}
  <div class="glass" id="peopleBox"><button id="people" aria-pressed="false" title="一键清空全部校园师生"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1m0-16a3 3 0 0 1 0 6m2 3q4 1 4 6"/></svg><span>清空人物</span></button></div>
  <div class="glass"><button id="radio" aria-pressed="false"><svg class="paused" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="5.5" cy="17.5" rx="3.5" ry="2.7"/><ellipse cx="16.5" cy="15.5" rx="3.5" ry="2.7"/></svg><svg class="playing" viewBox="0 0 24 24"><path d="M3 10v4M8 5v14m5-17v20m5-15v10m4-7v4"/></svg><span>校园广播</span></button><button id="nextSong" title="下一首" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM19 5v14"/></svg></button></div>
 </div>
-<footer><div id="info"><b id="loc">正门外</b><small id="sub">室外模型 · 比例估算</small></div><div id="help">WASD 移动　·　Shift 跑步　·　E 自动走　·　Shift + E 自动跑　·　空格跳跃</div><div><button id="look" title="低头 / 抬头 Q">低头</button><button id="sound">脚步声 开</button><button id="about">操作</button></div></footer>
-<div id="stick" title="轻推走、推远跑，上滑锁定自动跑，双击中心自动走" aria-label="方向摇杆，双击中心自动走，上滑锁定自动跑，轻触停止"><svg viewBox="0 0 100 100"><path d="M44 14l6-6 6 6M44 86l6 6 6-6M14 44l-6 6 6 6M86 44l6 6-6 6"/></svg><i id="thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></i><span id="stickCoach" aria-hidden="true"><b>上推摇杆，向前走</b><i></i></span><span id="stickHint" aria-live="polite"></span></div>
+<footer><div id="info"><b id="loc">正门外</b><small id="sub">室外模型 · 比例估算</small></div><button type="button" id="help" disabled>WASD 移动　·　Shift 跑步　·　E 自动走　·　Shift + E 自动跑　·　空格跳跃</button><div><button id="look" title="低头 / 抬头 Q">低头</button><button id="sound">脚步声 开</button><button id="about">操作</button></div></footer>
+<div id="stick" title="轻推走、推远跑，上滑至跑步图标持续跑，轻触停止，双击中心自动走" aria-label="方向摇杆，双击中心自动走，上滑锁定自动跑，轻触停止"><svg viewBox="0 0 100 100"><path d="M44 14l6-6 6 6M44 86l6 6 6-6M14 44l-6 6 6 6M86 44l6 6-6 6"/></svg><i id="thumb"></i><span id="stickCoach" aria-hidden="true"><b>上推摇杆，向前走</b><i></i></span><button type="button" id="stickHint" aria-label="上推至此持续跑步" disabled>
+  <svg viewBox="0 0 26 26" aria-hidden="true">
+    <g class="runPose"><circle cx="17.7" cy="4" r="2.35" fill="currentColor" stroke="none"/><path d="M6.6 10.5 10 7.3l5.4 1.1 2.8 4.4h4.1M15.4 8.4l-4.5 6.4 5.5 2.6 1 5.8M10.9 14.8 7 20H2.8"/><path d="m14.1 8.5-3.7 5.3" stroke-width="3.3"/></g>
+    <g class="walkPose"><circle cx="14.6" cy="4" r="2.35" fill="currentColor" stroke="none"/><path d="m7 14 .9-4.5 5.7-1.6 3.2 4.7 3.5 1.2M13.6 7.9l-2 7.2 4.9 3.2 1.5 5M11.6 15.1l-1.7 4.7-4.6 3.3"/></g>
+  </svg><i aria-hidden="true"></i>
+</button></div>
 <div id="moves" class="glass">
 <button id="jump" aria-label="跳跃" title="空格跳跃"><svg viewBox="0 0 24 24"><path d="M4 21h16M12 16V3m-5 5 5-5 5 5M5 17v-4m14 4v-4"/></svg>跳跃<kbd>空格</kbd></button>
 </div><button id="roomStatus" type="button" aria-live="polite" disabled hidden></button><div id="arrive" role="status"></div><div id="veil"></div>
@@ -739,12 +757,12 @@ body.in-opening{background:#282332}
  <p>走上台阶，靠近门扇会自动开门。继续向前就能进楼，转身从原门出来。按住前进或推摇杆即可上下楼梯。室内布置和楼层连接为估建。冬天湖面结冰时暂停喂食。</p>
  <div class="musicLevel"><label for="radioVolume">广播音量</label><input type="range" id="radioVolume" min="0" max="100" value="40" step="1"></div>
  <p>开始散步后，校园广播会随机播放三首原创曲。点曲名暂停或继续，点右边的切歌键换曲。点「清空人物」可隐藏全部师生和球，保留自己的第一视角。</p>
-<div class="deskText"><p><kbd>W A S D</kbd> 或方向键移动，按住鼠标向右拖动右转，向上拖动抬头，双击空地走过去。按住 <kbd>Shift</kbd> 跑步，<kbd>空格</kbd> 跳跃，对着低架或长凳跳上去，朝外移动并再跳一次就能跳下。矮栏会自动翻越。<kbd>E</kbd> 自动走，<kbd>Shift + E</kbd> 自动跑。再按 <kbd>E</kbd> 停下，按方向键可直接接管。</p>
+<div class="deskText"><p><kbd>W A S D</kbd> 或方向键移动，按住鼠标向右拖动右转，向上拖动抬头，双击空地走过去。按住 <kbd>Shift</kbd> 跑步，<kbd>空格</kbd> 跳跃，对着低架或长凳跳上去，朝外移动并再跳一次就能跳下。矮栏会自动翻越。<kbd>E</kbd> 自动走，<kbd>Shift + E</kbd> 自动跑。再按 <kbd>E</kbd> 或点击下方提示停下，按方向键可直接接管。</p>
 <p><kbd>Q</kbd> 低头看自己，再按抬头。<kbd>1 – 4</kbd> 切换四季和着装，<kbd>N</kbd> 切换昼夜。冬季走过雪地会留下脚印。</p>
 <p><kbd>Tab</kbd> 打开地图，可选楼栋和楼层直达。在「小动物」里找到它们，靠近后按 <kbd>F</kbd> 撸猫、喂松鼠或黑天鹅。<kbd>M</kbd> 俯瞰校园，拖动旋转、滚轮缩放、双击空地落下。<kbd>R</kbd> 回一教，<kbd>H</kbd> 隐藏界面，<kbd>Esc</kbd> 退出当前操作。</p>
-</div><div class="touchText"><p>点左上角小地图或地名打开定位。顶部可选春夏秋冬，点月亮入夜，点太阳回到白天。左手轻推摇杆走路，推远跑步。继续向上滑到锁定提示再松手，可自动跑。双击摇杆中心可自动走，轻碰摇杆停下。右手在空白处左右滑动转身，上滑抬头，下滑低头。对着低架或长凳点跳跃，站稳后向外推摇杆再跳下。矮栏会自动翻越。</p><p>点「低头」看双手、警服和脚下。冬天走过雪地会留下脚印。</p><p>在地图上可选楼栋和楼层。在「小动物」里选择一只，靠近后点「撸猫」或「喂食」。点「···」可俯瞰全校。俯瞰时双指缩放、拖动旋转，点右上角返回原位，或双击空地落到那里。</p></div><p><span>建筑、道路和植被依照公开资料估建，尺寸未经实测。师生为虚构角色，活动、着装、四季景观及补充灯位为三维模拟。松鼠和猫咪分布为互动创作。</span></p></aside>
+</div><div class="touchText"><p>点左上角小地图或地名打开定位。顶部可选春夏秋冬，点月亮入夜，点太阳回到白天。左手轻推摇杆走路，推远跑步。向上推到跑步图标亮起，松手持续跑。双击摇杆中心可自动走。再拨摇杆就能接管方向，松手停下。轻点摇杆或上方小人也能停。右手在空白处左右滑动转身，上滑抬头，下滑低头。对着低架或长凳点跳跃，站稳后向外推摇杆再跳下。矮栏会自动翻越。</p><p>点「低头」看双手、警服和脚下。冬天走过雪地会留下脚印。</p><p>在地图上可选楼栋和楼层。在「小动物」里选择一只，靠近后点「撸猫」或「喂食」。点「···」可俯瞰全校。俯瞰时双指缩放、拖动旋转，点右上角返回原位，或双击空地落到那里。</p></div><p><span>建筑、道路和植被依照公开资料估建，尺寸未经实测。师生为虚构角色，活动、着装、四季景观及补充灯位为三维模拟。松鼠和猫咪分布为互动创作。</span></p></aside>
 
-<script>function loadEngine(o){const n=window.campusOpening,e=document.createElement("script");e.src="campus.393cb2f78635.js"+(o?"?retry=1":""),e.fetchPriority="high",e.onload=()=>{n.downloading&&n.fail(new SyntaxError("Unexpected token in campus bundle"))},e.onerror=()=>{e.remove(),n.downloading&&(o?n.fail(new Error("\u6821\u56ED\u8D44\u6E90\u4E0B\u8F7D\u5931\u8D25"),!0):setTimeout(()=>loadEngine(!0),650))},document.head.append(e)}window.campusOpening.started.then(()=>loadEngine(!1));
+<script>function loadEngine(o){const n=window.campusOpening,e=document.createElement("script");e.src="campus.2ad56f23b972.js"+(o?"?retry=1":""),e.fetchPriority="high",e.onload=()=>{n.downloading&&n.fail(new SyntaxError("Unexpected token in campus bundle"))},e.onerror=()=>{e.remove(),n.downloading&&(o?n.fail(new Error("\u6821\u56ED\u8D44\u6E90\u4E0B\u8F7D\u5931\u8D25"),!0):setTimeout(()=>loadEngine(!0),650))},document.head.append(e)}window.campusOpening.started.then(()=>loadEngine(!1));
 </script>
 <!-- Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
 
